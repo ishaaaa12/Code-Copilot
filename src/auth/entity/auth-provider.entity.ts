@@ -1,6 +1,6 @@
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { BaseAudit } from '../../utils/base-audit.dto';
-import { User } from './user.entity';
+import { User } from '../../user/entity/user.entity';
 @Entity()
 export class AuthProvider extends BaseAudit {
     @PrimaryGeneratedColumn()
@@ -13,10 +13,10 @@ export class AuthProvider extends BaseAudit {
     provider: 'local' | 'google' | 'github'
 
     @Column()
-    providerUserId: string;
+    providerUserId: number;
 
-    @Column({ nullable: true })
-    accessToken: string;
+    @Column({nullable:true})
+    password:string;
 
     @Column({ nullable: true })
     refreshToken: string;

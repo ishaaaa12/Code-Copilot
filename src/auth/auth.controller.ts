@@ -1,15 +1,23 @@
 import { LocalSignUpDto } from './dto/local-signup.dto';
-import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseInterceptors,  UseGuards, Request} from '@nestjs/common';
 import { AuthService } from './auth.service';
-// import { UpdateAuthDto } from './dto/local-login.dto';
-
+import { SuccessResponseInterceptor } from 'src/utils/success-response.interceptor';
+import {LocalAuthGuard} from '../guards/local-auth.guard'
+import {LocalLoginDto} from '../auth/dto/local-login.dto'
 @Controller('auth')
+@UseInterceptors(SuccessResponseInterceptor)
 export class AuthController {
   constructor(private readonly authService: AuthService) { }
 
-  @Post()
+  @Post('signup')
   signup(@Body() localSignupDto: LocalSignUpDto) {
     return this.authService.signup(localSignupDto);
+  }
+
+  @Post('login')
+  @UseGuards(LocalAuthGuard)
+  login(@Body() localLoginDto:LocalLoginDto, @Request() req){
+    return this.authService.login(req.user)
   }
 
   // @Get()

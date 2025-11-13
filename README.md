@@ -25,6 +25,25 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Environment Variables
+
+Create a `.env` file with:
+
+```
+PORT=3000
+
+# Database (MySQL)
+DB_HOST=localhost
+DB_USERNAME=root
+DB_PASSWORD=yourpassword
+DB_DATABASE=code_tracker
+
+# AI microservice
+AI_SERVICE_URL=http://localhost:8000
+```
+
+See `.env.example` for a template.
+
 ## Project setup
 
 ```bash
